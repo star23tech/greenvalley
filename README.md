@@ -1,94 +1,108 @@
-# Local Service Business React Starter
+# Green Valley Tree Service Portfolio Site
 
-A reusable, content-light starter for contractors and local service businesses. It uses React, React Router, Vite, JavaScript, and standard CSS. All photography locations are neutral reusable placeholders; the project has no remote images, external fonts, UI kits, or animation libraries.
+This fictional tree-service website is a portfolio example built with Next-compatible React components and vinext.
 
-## Setup
+## GitHub Pages deployment
+
+The repository includes a GitHub Actions workflow that creates a static export and deploys `dist/client` to GitHub Pages. In the repository settings, open **Pages** and select **GitHub Actions** as the source. Pushes to `main` will deploy automatically.
+
+The workflow sets `NEXT_PUBLIC_BASE_PATH` from the repository name, so assets and navigation work both at project URLs such as `username.github.io/repository-name` and at root-level `username.github.io` repositories.
+
+## Original starter notes
+
+A clean full-stack starter running on
+[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
+Drizzle support.
+
+## Prerequisites
+
+- Node.js `>=22.13.0`
+
+## Quick Start
 
 ```bash
 npm install
 npm run dev
-```
-
-Create and preview a production build:
-
-```bash
 npm run build
-npm run preview
 ```
 
-## GitHub Pages deployment
+This starter does not use `wrangler.jsonc`.
 
-Push the `main` branch and choose **GitHub Actions** under repository **Settings → Pages → Build and deployment → Source**. The included workflow builds and publishes `dist`, including the generated `index.html`.
+## Included Shape
 
-The build uses relative asset paths, so project sites (`owner.github.io/repository`), user/organization sites (`owner.github.io`), and custom domains work without editing the Vite config. Client-side routes use URL hashes (for example, `/#/services`) so refreshing a nested page never produces a GitHub Pages 404.
+- edit site code under `app/`
+- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
+- `vite.config.ts` simulates declared bindings for local development
+- `db/schema.ts` starts intentionally empty
+- `examples/d1/` contains an optional D1 example surface
+- `drizzle.config.ts` supports local migration generation when needed
 
-## Primary customization workflow
+## Workspace Auth Headers
 
-1. Update business-wide details in `src/config/siteConfig.js`: name, description, phone display/link, email, address, hours, service-area summary, social links, navigation, CTA labels, base URL, form message, and default SEO values. Repeated contact details throughout the UI come from this file.
-2. Replace content in `src/data/`: `services.js` controls service cards and generated detail routes; `content.js` controls testimonials, FAQs, process steps, trust items, and service areas.
-3. Replace lorem ipsum in page and section components under `src/pages/` and `src/components/sections/`.
-4. Adjust the visual system in `src/styles/variables.css`. Start with `--color-primary`, `--color-primary-dark`, `--color-primary-light`, `--color-secondary`, `--color-accent`, `--color-background`, `--color-background-alt`, `--color-text`, `--color-muted`, and `--font-family`. Spacing, radii, shadows, typography, and layout limits are centralized there too.
+OpenAI workspace sites can read the current user's email from
+`oai-authenticated-user-email`.
 
-## Logo replacement
+SIWC-authenticated workspace sites may also receive
+`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
+`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
+`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
 
-Replace `public/logo-placeholder.svg` while retaining that path. The shared `src/components/ui/Logo.jsx` is used by both header and footer, so no other edit is required. To use a different filename, update the path once in `Logo.jsx`. Preserve explicit dimensions or a sensible aspect ratio to avoid layout shift.
+Treat the full name as optional and fall back to email when it is absent:
 
-## Font loading
+```tsx
+import { headers } from "next/headers";
 
-The typography setup follows the referenced Yarran site: locally hosted WOFF2 files, `font-display: swap`, a metric-adjusted Arial fallback, and preloading only the critical face. Yarran uses Turns, but its redistribution license was not supplied, so no third-party binary is copied into this repository. Follow `public/fonts/README.md` after obtaining licensed Turns files. Until then, the metric-compatible fallback is used without a font network request.
+export default async function Home() {
+  const requestHeaders = await headers();
+  const email = requestHeaders.get("oai-authenticated-user-email");
+  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
+  const fullName =
+    encodedFullName &&
+    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
+      "percent-encoded-utf-8"
+      ? decodeURIComponent(encodedFullName)
+      : null;
 
-## Image replacement
-
-`src/components/ui/ImagePlaceholder.jsx` accepts `className`, `aspectRatio`, and accessible `label` properties. Replace an instance with a responsive image or picture element, retain its containing layout, provide meaningful alt text, set width/height, and use `loading="lazy"` for noncritical images.
-
-Major replacement locations are the hero, differentiator, about/team section, service cards, project gallery, service-area/map section, interior service banners, and contact map. Search for `ImagePlaceholder` to find every location.
-
-## Content and routing
-
-- Add or remove services in `src/data/services.js`. Each `slug` automatically works at `/services/:slug` and supplies the cards, footer links, form options, related services, and service-detail SEO.
-- Edit testimonials, FAQs, process steps, trust items, and service areas in `src/data/content.js`.
-- Edit main and footer navigation in `src/config/siteConfig.js`.
-- Route definitions are in `src/App.jsx`.
-
-## SEO and structured data
-
-The reusable `src/components/ui/SEO.jsx` updates titles, descriptions, canonical links, Open Graph, Twitter, robots, and JSON-LD on route changes. Replace `baseUrl`, defaults, and placeholder details in `siteConfig.js`. Review the generic LocalBusiness, Service, and breadcrumb schema before launch; only publish verified facts. Add FAQ schema only after the final FAQ content has been reviewed and is visibly present on the corresponding page.
-
-`public/robots.txt` and `public/sitemap.xml` are placeholders. Replace `https://example.com`, include every final public route, and regenerate the sitemap when the real domain and service slugs are known.
-
-## Contact form
-
-The contact form performs native client-side required/email validation, prevents submission, sends and stores nothing, and displays a neutral integration notice. Connect it to a reviewed submission endpoint before launch and add appropriate error, success, spam-protection, privacy, and consent behavior.
-
-## Production checklist
-
-- [ ] Replace all lorem ipsum and functional placeholders
-- [ ] Replace every image placeholder with optimized responsive images
-- [ ] Replace the logo
-- [ ] Add verified business information only
-- [ ] Add and test a valid phone number and `tel:` link
-- [ ] Connect and thoroughly test the contact form
-- [ ] Review keyboard navigation, focus order, labels, headings, contrast, and screen-reader output
-- [ ] Review titles, descriptions, social metadata, and page URLs
-- [ ] Replace and validate all structured-data placeholders
-- [ ] Add the real canonical domain
-- [ ] Generate a complete valid sitemap
-- [ ] Review `robots.txt`
-- [ ] Add privacy-conscious analytics if needed
-- [ ] Have the privacy policy reviewed by an appropriate professional
-- [ ] Test every internal and external link
-- [ ] Test responsive layouts and phone links on real mobile devices
-- [ ] Run the production build
-- [ ] Run accessibility and performance audits
-
-## Project structure
-
-```text
-src/
-  components/{cards,forms,layout,navigation,sections,ui}/
-  config/siteConfig.js
-  data/
-  pages/
-  styles/
-public/
+  const displayName = fullName ?? email;
+  // ...
+}
 ```
+
+## Optional Dispatch-Owned ChatGPT Sign-In
+
+Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
+optional or required ChatGPT sign-in:
+
+- Use `getChatGPTUser()` for optional signed-in UI.
+- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
+  anonymous visitors through Sign in with ChatGPT.
+- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
+  browser links or actions.
+- Pass a same-origin relative `returnTo` path for the destination after sign-in
+  or sign-out. The helper validates and safely encodes it.
+- Mark protected pages with `export const dynamic = "force-dynamic"` because
+  they depend on per-request identity headers.
+
+Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
+OAuth cookies, and identity header injection. Do not implement app routes for
+those reserved paths. Routes that do not import and call the helper remain
+anonymous-compatible.
+
+SIWC establishes identity only; it does not prove workspace membership. Use the
+Sites hosting platform's access policy controls for workspace-wide restrictions,
+or enforce explicit server-side membership or allowlist checks.
+
+Use SIWC for account pages, user-specific dashboards, saved records, and write
+actions tied to the current ChatGPT user. Leave public content anonymous.
+
+## Useful Commands
+
+- `npm run dev`: start local development
+- `npm run build`: verify the vinext build output
+- `npm test`: build the starter and verify its rendered loading skeleton
+- `npm run db:generate`: generate Drizzle migrations after schema changes
+
+## Learn More
+
+- [vinext Documentation](https://github.com/cloudflare/vinext)
+- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
