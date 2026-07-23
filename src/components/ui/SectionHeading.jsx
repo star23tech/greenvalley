@@ -1,0 +1,1 @@
+export default function SectionHeading({eyebrow,title,description,align='left',level=2}){const H=`h${level}`;return <div className={`section-heading section-heading--${align}`}>{eyebrow&&<p className="eyebrow">{eyebrow}</p>}<H>{title}</H>{description&&<p>{description}</p>}</div>}

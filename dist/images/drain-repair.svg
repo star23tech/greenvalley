@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Illustration of a sink and pipe repair">
+  <rect width="800" height="560" rx="36" fill="#f6fbfd"/>
+  <rect x="120" y="140" width="560" height="280" rx="28" fill="#ffffff"/>
+  <rect x="226" y="194" width="180" height="150" rx="18" fill="#e3f1f6"/>
+  <path d="M266 194v-48c0-24 20-44 44-44h40c24 0 44 20 44 44v48" stroke="#0f4c81" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <rect x="292" y="228" width="112" height="74" rx="12" fill="#0f4c81"/>
+  <path d="M318 302h66" stroke="#f5b64b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M430 232c44 0 80 36 80 80" stroke="#1d6a9e" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M480 254c30 0 56 24 56 56" stroke="#1d6a9e" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M388 310h118" stroke="#1d6a9e" stroke-width="16" fill="none" stroke-linecap="round"/>
+</svg>

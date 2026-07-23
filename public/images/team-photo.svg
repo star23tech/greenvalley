@@ -1,0 +1,20 @@
+<svg width="1400" height="1000" viewBox="0 0 1400 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="1000" rx="40" fill="#F7F3FF"/>
+  <rect y="710" width="1400" height="290" fill="#E4D9F7"/>
+  <rect x="140" y="180" width="1120" height="560" rx="42" fill="#FFFFFF"/>
+  <rect x="190" y="250" width="470" height="310" rx="28" fill="#26114F"/>
+  <rect x="720" y="240" width="450" height="320" rx="28" fill="#4A15E8" opacity="0.16"/>
+  <circle cx="330" cy="380" r="92" fill="#26114F"/>
+  <circle cx="330" cy="336" r="60" fill="#FFDAB1"/>
+  <rect x="260" y="450" width="140" height="110" rx="22" fill="#F7F3FF"/>
+  <rect x="430" y="450" width="140" height="110" rx="22" fill="#F7F3FF"/>
+  <circle cx="900" cy="390" r="88" fill="#26114F"/>
+  <circle cx="900" cy="346" r="58" fill="#FFDAB1"/>
+  <rect x="830" y="455" width="140" height="110" rx="22" fill="#F7F3FF"/>
+  <rect x="1000" y="455" width="120" height="110" rx="22" fill="#F7F3FF"/>
+  <circle cx="1010" cy="380" r="72" fill="#4A15E8"/>
+  <circle cx="1010" cy="348" r="46" fill="#FFDAB1"/>
+  <path d="M250 675H1150" stroke="#26114F" stroke-width="16" stroke-linecap="round"/>
+  <text x="270" y="745" fill="#26114F" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700">Trusted crew, ready to help</text>
+  <text x="270" y="790" fill="#4A15E8" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Fast response • Clean workmanship • Local experience</text>
+</svg>

@@ -1,0 +1,2 @@
+import { useState } from 'react';
+export default function FAQAccordion({items}){const [open,setOpen]=useState(0);return <div className="faq-list">{items.map((item,i)=>{const active=open===i,id=`faq-panel-${i}`;return <div className="faq-item" key={item.question}><h3><button aria-expanded={active} aria-controls={id} onClick={()=>setOpen(active?-1:i)}>{item.question}<span aria-hidden="true">{active?'−':'+'}</span></button></h3><div id={id} className="faq-panel" hidden={!active}><p>{item.answer}</p></div></div>})}</div>}

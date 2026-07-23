@@ -1,0 +1,19 @@
+<svg width="1400" height="1000" viewBox="0 0 1400 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="1000" rx="40" fill="#F7F4FD"/>
+  <rect x="120" y="170" width="1160" height="620" rx="40" fill="#FFFFFF"/>
+  <rect x="190" y="250" width="900" height="360" rx="30" fill="#E9E2FA"/>
+  <rect x="240" y="315" width="580" height="240" rx="18" fill="#26114F"/>
+  <rect x="840" y="315" width="200" height="180" rx="24" fill="#4A15E8"/>
+  <rect x="260" y="335" width="260" height="140" rx="18" fill="#F9F9FF"/>
+  <rect x="535" y="335" width="240" height="140" rx="18" fill="#F9F9FF" opacity="0.75"/>
+  <circle cx="360" cy="565" r="72" fill="#1D1731"/>
+  <circle cx="360" cy="565" r="44" fill="#D6CFF7"/>
+  <circle cx="930" cy="565" r="72" fill="#1D1731"/>
+  <circle cx="930" cy="565" r="44" fill="#D6CFF7"/>
+  <rect x="150" y="640" width="1100" height="90" rx="20" fill="#D4CCF6"/>
+  <path d="M320 410H530" stroke="#4A15E8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M320 448H470" stroke="#4A15E8" stroke-width="12" stroke-linecap="round"/>
+  <rect x="880" y="365" width="120" height="92" rx="16" fill="#FFFFFF"/>
+  <text x="260" y="735" fill="#26114F" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Fully equipped service truck</text>
+  <text x="260" y="780" fill="#4A15E8" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Ready for emergency and scheduled visits</text>
+</svg>

@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'; import ImagePlaceholder from '../ui/ImagePlaceholder';
+export default function ServiceCard({service,entrance='down',delay=0}){return <article className="card service-card"><div className="media-clip"><ImagePlaceholder aspectRatio="4 / 3" label={service.imageLabel} entrance={entrance} delay={delay}/></div><div className="card-body"><h3>{service.title}</h3><p>{service.shortDescription}</p><Link className="text-link" to={`/services/${service.slug}`}>Learn More <span aria-hidden="true">→</span></Link></div></article>}

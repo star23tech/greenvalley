@@ -1,0 +1,9 @@
+/* Add licensed Turns WOFF2 files to /public/fonts, then uncomment these rules.
+@font-face{font-family:"Turns";src:url("/fonts/turns-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Turns";src:url("/fonts/turns-semibold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+*/
+
+/* Metric-adjusted fallback mirrors the reference site's anti-layout-shift setup. */
+@font-face{font-family:"Turns Fallback";src:local("Arial");size-adjust:100.74%;ascent-override:97.28%;descent-override:27.79%;line-gap-override:0%}
+:root{--font-family:"Turns","Turns Fallback",Arial,sans-serif}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
