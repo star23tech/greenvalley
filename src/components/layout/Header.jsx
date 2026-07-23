@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 import ButtonLink from '../ui/ButtonLink';
 import DesktopNavigation from '../navigation/DesktopNavigation';
@@ -23,7 +24,7 @@ export default function Header() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a className="brand" href="/" aria-label="Smith's Plumbing home"><Logo /></a>
+        <Link className="brand" to="/" aria-label="Smith's Plumbing home"><Logo /></Link>
         <DesktopNavigation />
         <ButtonLink href={siteConfig.phoneHref} className="header-call">Call now</ButtonLink>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>

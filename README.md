@@ -16,6 +16,12 @@ npm run build
 npm run preview
 ```
 
+## GitHub Pages deployment
+
+Push the `main` branch and choose **GitHub Actions** under repository **Settings → Pages → Build and deployment → Source**. The included workflow builds and publishes `dist`, including the generated `index.html`.
+
+The build uses relative asset paths, so project sites (`owner.github.io/repository`), user/organization sites (`owner.github.io`), and custom domains work without editing the Vite config. Client-side routes use URL hashes (for example, `/#/services`) so refreshing a nested page never produces a GitHub Pages 404.
+
 ## Primary customization workflow
 
 1. Update business-wide details in `src/config/siteConfig.js`: name, description, phone display/link, email, address, hours, service-area summary, social links, navigation, CTA labels, base URL, form message, and default SEO values. Repeated contact details throughout the UI come from this file.
